@@ -1,0 +1,572 @@
+BÁO CÁO MÔN NỀN TẢNG GENAI
+================================================================================
+
+Đề tài:
+Phân tích dữ liệu và báo cáo: tạo báo cáo, tóm tắt dữ liệu bán hàng và phân tích cảm xúc từ phản hồi khách hàng
+
+Dataset:
+Brazilian E-Commerce Public Dataset by Olist
+
+THÀNH VIÊN
+--------------------------------------------------------------------------------
+STT | Họ tên                  | Vai trò
+----|-------------------------|---------------------------------------------
+1   | [Tên thành viên 1]      | Mô hình 1 - [Tên mô hình]
+2   | [Tên thành viên 2]      | Mô hình 2 - [Tên mô hình]
+3   | [Tên thành viên 3]      | Mô hình 3 - [Tên mô hình]
+4   | [Tên thành viên 4]      | Mô hình 4 - [Tên mô hình]
+5   | [Nguyễn Thành Trung]       | Mô hình 5 - mT5-small đa nhiệm
+6   | [Chu Đăng Tuấn]      | Mô hình 6 - [Qwen2.5-0.5B-Instruct + LoRA đa nhiệm]
+
+Giảng viên hướng dẫn:
+[Tên giảng viên]
+
+================================================================================
+MỤC LỤC
+================================================================================
+
+1. Mở đầu
+2. Kiến trúc hệ thống
+3. Tổng quan dữ liệu và EDA
+4. Mô hình 1: [Tên mô hình]
+5. Mô hình 2: [Tên mô hình]
+6. Mô hình 3: [Tên mô hình]
+7. Mô hình 4: [Tên mô hình]
+8. Mô hình 5: mT5-small đa nhiệm
+9. Mô hình 6: [Qwen2.5-0.5B-Instruct + LoRA đa nhiệm]
+10. Đánh giá và so sánh
+11. Dashboard và Visualization
+12. Kết luận
+13. Phụ lục
+
+================================================================================
+1. MỞ ĐẦU
+================================================================================
+
+[Phần chung do nhóm tổng hợp.]
+
+================================================================================
+2. KIẾN TRÚC HỆ THỐNG
+================================================================================
+
+[Phần chung do nhóm tổng hợp.]
+
+================================================================================
+3. TỔNG QUAN DỮ LIỆU VÀ EDA
+================================================================================
+
+[Phần chung do nhóm tổng hợp.]
+
+================================================================================
+4. MÔ HÌNH 1
+================================================================================
+
+[Thành viên 1 điền.]
+
+================================================================================
+5. MÔ HÌNH 2
+================================================================================
+
+[Thành viên 2 điền.]
+
+================================================================================
+6. MÔ HÌNH 3
+================================================================================
+
+[Thành viên 3 điền.]
+
+================================================================================
+7. MÔ HÌNH 4
+================================================================================
+
+[Thành viên 4 điền.]
+
+================================================================================
+8. MÔ HÌNH 5
+================================================================================
+
+[Thành viên 5 điền.]
+
+================================================================================
+9. MÔ HÌNH 6: QWEN2.5-0.5B-INSTRUCT + LORA ĐA NHIỆM
+================================================================================
+
+9.1. KIẾN TRÚC
+--------------------------------------------------------------------------------
+
+Mô hình sử dụng checkpoint:
+
+Qwen/Qwen2.5-0.5B-Instruct
+
+Loại kiến trúc:
+
+Decoder-only causal language model.
+
+Phương pháp huấn luyện:
+
+Supervised fine-tuning bằng Low-Rank Adaptation (LoRA).
+
+Ba tác vụ được học trong cùng một adapter:
+
+1. Phân tích cảm xúc
+   Input: review tiếng Bồ Đào Nha.
+   Output: tích cực / trung tính / tiêu cực.
+
+2. Sinh báo cáo kinh doanh
+   Input: tập KPI đã được Pandas tính toán.
+   Output: báo cáo ngắn bằng tiếng Việt.
+
+3. Sinh khuyến nghị
+   Input: cùng tập KPI.
+   Output: đúng ba khuyến nghị kinh doanh.
+
+Lý do chọn Qwen2.5-0.5B-Instruct:
+
+- Là instruction-tuned language model.
+- Có khả năng xử lý đầu vào và sinh văn bản đa ngôn ngữ.
+- Có thể thực hiện cả classification và generation dưới dạng instruction.
+- Quy mô 0.5B nhỏ hơn các LLM 7B.
+- Có thể fine-tune bằng LoRA trên Google Colab.
+- Không cần API trả phí.
+- Phù hợp với bài toán sinh báo cáo và khuyến nghị hơn mô hình phân loại thuần túy.
+
+9.2. TIỀN XỬ LÝ DỮ LIỆU VÀ TRAINING DATA
+--------------------------------------------------------------------------------
+
+9.2.1. Các file dữ liệu sử dụng
+
+- olist_orders_dataset.csv
+- olist_order_items_dataset.csv
+- olist_order_reviews_dataset.csv
+- olist_customers_dataset.csv
+- olist_products_dataset.csv
+- product_category_name_translation.csv
+
+Các file thanh toán, người bán và geolocation có trong thư mục raw nhưng
+không phải nguồn chính trong pipeline đa nhiệm hiện tại.
+
+9.2.2. Tích hợp dữ liệu
+
+Order items được tổng hợp theo order_id trước khi ghép với bảng orders.
+Mục đích là tránh nhân giá trị sản phẩm do quan hệ một-nhiều.
+
+Review được tổng hợp theo order_id.
+
+Dataset cấp đơn hàng cuối cùng được lưu tại:
+
+data/processed/order_level_dataset.csv
+
+Pipeline kiểm tra order_id không trùng sau khi ghép.
+
+9.2.3. Feature engineering
+
+Các đặc trưng:
+
+- purchase_month
+- delivery_days
+- delay_days
+- is_late
+- order_total_value
+- review_has_comment
+- sentiment_label
+
+Quy tắc sentiment:
+
+- 1–2 sao: tiêu cực
+- 3 sao: trung tính
+- 4–5 sao: tích cực
+
+9.2.4. KPI
+
+- Tổng số đơn hàng.
+- Tổng giá trị sản phẩm.
+- Giá trị đơn hàng trung bình.
+- Thời gian giao hàng trung bình.
+- Tỷ lệ giao trễ.
+- Điểm đánh giá trung bình.
+- Tỷ lệ tích cực.
+- Tỷ lệ trung tính.
+- Tỷ lệ tiêu cực.
+
+KPI được xây theo:
+
+- Toàn bộ dữ liệu.
+- Theo tháng.
+- Theo bang.
+- Theo 30 danh mục phổ biến.
+
+9.2.5. Định dạng dữ liệu đa nhiệm
+
+Mỗi mẫu gồm:
+
+- task
+- group_id
+- instruction
+- input_text
+- target_text
+
+Dữ liệu được chuyển sang chat template gồm:
+
+- system message
+- user message
+- assistant response
+
+Loss chỉ được tính trên phần assistant response.
+Các token system và user được gán nhãn -100.
+
+9.2.6. Quy mô dataset thực tế
+
+Tổng số mẫu:
+
+12,158
+
+Train:
+
+9,723
+
+- Sentiment: 9,603
+- Report: 60
+- Recommendation: 60
+
+Validation:
+
+1,221
+
+- Sentiment: 1,195
+- Report: 13
+- Recommendation: 13
+
+Test:
+
+1,214
+
+- Sentiment: 1,202
+- Report: 6
+- Recommendation: 6
+
+Dữ liệu được chia theo group_id để report và recommendation của cùng một
+KPI scope không xuất hiện ở các split khác nhau.
+
+9.3. BASELINE TF-IDF + LOGISTIC REGRESSION
+--------------------------------------------------------------------------------
+
+Baseline được xây dựng cho tác vụ sentiment.
+
+Cấu hình:
+
+- TF-IDF unigram và bigram.
+- min_df = 2.
+- max_df = 0.95.
+- max_features = 30,000.
+- sublinear_tf = True.
+- Logistic Regression.
+- class_weight = balanced.
+- max_iter = 1,500.
+- random_state = 42.
+
+Kết quả:
+
+Metric                    | Giá trị
+--------------------------|------------------------
+Accuracy                  | 0.7812
+Macro F1                  | 0.6377
+
+9.4. FINE-TUNING PROCESS
+--------------------------------------------------------------------------------
+
+9.4.1. Môi trường
+
+- Google Colab.
+- GPU NVIDIA T4 hoặc tương đương.
+- PyTorch.
+- Hugging Face Transformers.
+- Hugging Face PEFT.
+- LoRA fine-tuning.
+- FP16 khi có GPU.
+
+9.4.2. Cấu hình LoRA
+
+Tham số                         | Giá trị
+--------------------------------|-------------------------
+Base model                      | Qwen/Qwen2.5-0.5B-Instruct
+Task type                       | CAUSAL_LM
+LoRA rank                       | 8
+LoRA alpha                      | 16
+LoRA dropout                    | 0.05
+Bias                            | none
+Target modules                  | q/k/v/o, gate/up/down projection
+
+9.4.3. Hyperparameters huấn luyện thực tế
+
+Tham số                         | Giá trị
+--------------------------------|-------------------------
+QUICK_MODE                      | False
+Epoch                           | 3
+Learning rate                   | 0.0001
+Train batch size                | 4
+Eval batch size                 | 4
+Gradient accumulation           | 4
+Effective batch size            | xấp xỉ 16
+Max sequence length             | 512 token
+Weight decay                    | 0.01
+Warmup ratio                    | 0.05
+Logging steps                   | 20
+Save strategy                   | mỗi epoch
+Evaluation strategy             | mỗi epoch
+Best model metric               | eval_loss
+Seed                            | 42
+
+9.4.4. Training progress
+
+Epoch | Global step | Validation loss
+------|-------------|----------------
+1     | 608         | 0.085468
+2     | 1216        | 0.083090
+3     | 1824        | 0.082045
+
+Best checkpoint:
+
+checkpoint-1824
+
+Best validation loss:
+
+0.082045
+
+Nhận xét:
+
+Validation loss giảm từ epoch 1 đến epoch 3. Mức cải thiện giữa epoch 2 và
+epoch 3 không lớn nhưng checkpoint cuối vẫn là checkpoint có loss thấp nhất.
+
+9.5. EVALUATION RESULTS
+--------------------------------------------------------------------------------
+
+9.5.1. Phân tích cảm xúc
+
+Metric                    | Baseline       | Qwen + LoRA
+--------------------------|----------------|----------------
+Accuracy                  | 0.7812         | 0.8536
+Macro F1                  | 0.6377         | 0.6556
+Valid output rate         | 1.0000         | 1.0000
+
+Nhận xét:
+
+- Qwen đạt Accuracy cao hơn baseline khoảng
+  7.24 điểm phần trăm.
+- Macro F1 của Qwen chỉ cao hơn baseline khoảng
+  1.80 điểm phần trăm.
+- Accuracy cao nhưng Macro F1 thấp hơn đáng kể, cho thấy một hoặc nhiều lớp
+  vẫn được dự đoán kém hơn lớp chiếm ưu thế.
+- Valid output rate 100% cho thấy tất cả output đều được ánh xạ thành
+  một trong ba nhãn hợp lệ.
+
+9.5.2. Sinh báo cáo và khuyến nghị
+
+Metric                    | Giá trị
+--------------------------|----------------
+ROUGE-1                   | 0.9351
+ROUGE-2                   | 0.8758
+ROUGE-L                   | 0.8992
+ROUGE-Lsum                | 0.8992
+Number preservation rate  | 0.4461
+
+Tập generation gồm:
+
+- 6 report.
+- 6 recommendation.
+- Tổng cộng 12 mẫu.
+
+Phân tích theo task:
+
+Task             | Exact match | Number preservation trung bình
+-----------------|-------------|--------------------------------
+Report           | 1.0000      | 0.8923
+Recommendation   | 0.6667      | 0.0000
+
+Nhận xét:
+
+- Tất cả report trong tập generation trùng hoàn toàn target.
+- Report giữ trung bình khoảng 89.23% số liệu input.
+- Recommendation đạt exact match ở 66.67% mẫu.
+- Number preservation của recommendation bằng 0 vì output khuyến nghị
+  không nhắc lại số KPI. Đây là hạn chế của metric chứ không nhất thiết là
+  lỗi của model.
+- ROUGE cao một phần vì target được tạo theo template ổn định.
+- Cần bổ sung đánh giá thủ công để kiểm tra model có chọn đúng nhánh khuyến nghị
+  theo tỷ lệ giao trễ, tỷ lệ tiêu cực và điểm đánh giá hay không.
+
+9.6. KẾT QUẢ MẪU THỰC TẾ
+--------------------------------------------------------------------------------
+
+9.6.1. Báo cáo toàn bộ dữ liệu
+
+Trong phạm vi toàn bộ dữ liệu, hệ thống ghi nhận 99441 đơn hàng với tổng
+giá trị sản phẩm 13591643.70. Giá trị đơn hàng trung bình là 136.68.
+Thời gian giao hàng trung bình đạt 12.56 ngày và tỷ lệ giao trễ là 8.11%.
+Điểm đánh giá trung bình là 4.09. Phản hồi tích cực chiếm 77.11%,
+trong khi phản hồi tiêu cực chiếm 14.64%.
+
+9.6.2. Khuyến nghị toàn bộ dữ liệu
+
+1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ.
+2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá
+   chưa hài lòng.
+3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.
+
+9.6.3. Ví dụ hạn chế ở task recommendation
+
+Trong một số trường hợp có tỷ lệ giao trễ hoặc tỷ lệ tiêu cực cao, model vẫn
+sinh bộ khuyến nghị dành cho trường hợp chỉ số tốt. Điều này cho thấy model
+có thể học thuộc một template phổ biến thay vì luôn áp dụng chính xác điều kiện KPI.
+
+9.7. PHÂN TÍCH TỔNG HỢP
+--------------------------------------------------------------------------------
+
+9.7.1. Ưu điểm
+
+- Một adapter xử lý ba tác vụ.
+- Instruction format phù hợp với mô hình Qwen.
+- Accuracy sentiment cao hơn baseline.
+- Valid output rate đạt 100%.
+- Report generation có ROUGE cao.
+- Không cần API trả phí.
+- KPI được Pandas tính trước.
+- Chia dữ liệu theo group_id giúp hạn chế leakage.
+- LoRA giảm số tham số cần huấn luyện và dung lượng model cần lưu.
+
+9.7.2. Hạn chế
+
+- Dữ liệu sentiment áp đảo report và recommendation.
+- Macro F1 chỉ cải thiện nhẹ so với baseline.
+- Target generation được sinh bằng template.
+- Tập generation test chỉ có 12 mẫu.
+- Number preservation không phù hợp cho recommendation.
+- Model đôi khi chọn sai template khuyến nghị.
+- Chưa có human evaluation chính thức.
+- Nhãn sentiment là weak labels.
+- Adapter không thể chạy độc lập nếu thiếu base model Qwen.
+- File notebook trong ZIP đang có phần mở rộng .json thay vì .ipynb.
+
+9.7.3. Hướng cải thiện
+
+1. Tăng số lượng và độ đa dạng của report/recommendation samples.
+2. Cân bằng task bằng sampling hoặc task weights.
+3. Tạo nhiều cách diễn đạt target thay vì một template cố định.
+4. Đánh giá recommendation bằng rule consistency.
+5. Tách metric report và recommendation.
+6. Bổ sung classification report và confusion matrix vào file output.
+7. Bổ sung đánh giá thủ công tối thiểu 20–30 mẫu.
+8. So sánh LoRA với zero-shot Qwen.
+9. Thử Qwen2.5-1.5B-Instruct khi có đủ GPU.
+10. Đổi notebook về phần mở rộng .ipynb chuẩn.
+
+================================================================================
+10. ĐÁNH GIÁ VÀ SO SÁNH
+================================================================================
+
+Dòng thông tin chính thức của mô hình 6:
+
+Tiêu chí                 | Mô hình 6
+-------------------------|---------------------------------------------
+Thành viên               | Chu Đăng Tuấn
+Tên mô hình              | Qwen/Qwen2.5-0.5B-Instruct
+Kiến trúc                | Decoder-only causal language model
+Phương pháp train        | LoRA supervised fine-tuning
+Epoch                    | 3
+Tổng mẫu                 | 12,158
+Train / Val / Test       | 9,723 / 1,221 / 1,214
+Baseline Accuracy        | 0.7812
+Qwen Accuracy            | 0.8536
+Baseline Macro F1        | 0.6377
+Qwen Macro F1            | 0.6556
+Valid output rate        | 1.0000
+ROUGE-1                  | 0.9351
+ROUGE-2                  | 0.8758
+ROUGE-L                  | 0.8992
+ROUGE-Lsum               | 0.8992
+Number preservation rate | 0.4461
+Best validation loss     | 0.082045
+Ưu điểm chính            | GenAI đa nhiệm, LoRA nhẹ, Accuracy cao hơn baseline
+Hạn chế chính            | Task mất cân bằng và recommendation còn học template
+
+================================================================================
+11. DASHBOARD VÀ VISUALIZATION
+================================================================================
+
+[Phần chung do nhóm tổng hợp.]
+
+Các hình riêng của mô hình 6 nên bổ sung:
+
+- Training loss theo step.
+- Validation loss theo epoch.
+- Confusion matrix baseline.
+- Confusion matrix Qwen.
+- Bảng so sánh Accuracy và Macro F1.
+- Ví dụ report.
+- Ví dụ recommendation.
+- Bảng ROUGE và number preservation.
+
+================================================================================
+12. KẾT LUẬN
+================================================================================
+
+Mô hình Qwen2.5-0.5B-Instruct được fine-tune bằng LoRA để thực hiện ba
+tác vụ gồm phân tích cảm xúc, sinh báo cáo và sinh khuyến nghị.
+
+Trên tác vụ sentiment, Qwen đạt Accuracy 85.36%,
+cao hơn baseline TF-IDF + Logistic Regression đạt
+78.12%. Macro F1 của Qwen đạt
+65.56%, chỉ cao hơn nhẹ so với baseline
+63.77%.
+
+Tác vụ sinh văn bản đạt ROUGE-L 89.92%.
+Các report trong tập đánh giá trùng hoàn toàn với target, nhưng kết quả này
+chịu ảnh hưởng bởi target dạng template. Number preservation toàn bộ chỉ đạt
+44.61% vì recommendation không lặp lại
+các con số KPI.
+
+Kết quả chứng minh Qwen 0.5B có thể được fine-tune đa nhiệm bằng LoRA trên
+dữ liệu Olist. Tuy nhiên, để đánh giá thuyết phục hơn, cần tăng số mẫu
+generation, cân bằng ba tác vụ, đa dạng hóa target và bổ sung đánh giá thủ công.
+
+================================================================================
+13. PHỤ LỤC
+================================================================================
+
+13.1. Các file kết quả được sử dụng
+
+- outputs/experiment_metrics.json
+- outputs/generation_results.csv
+- outputs/demo_output.txt
+- outputs/trainer/checkpoint-1824/trainer_state.json
+- models/qwen25_05b_lora/adapter_config.json
+
+13.2. Adapter model
+
+models/qwen25_05b_lora/
+
+13.3. Checkpoint
+
+outputs/trainer/checkpoint-608/
+outputs/trainer/checkpoint-1216/
+outputs/trainer/checkpoint-1824/
+
+13.4. Tài liệu tham khảo
+
+1. Qwen2.5-0.5B-Instruct Model Card.
+   https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
+
+2. PEFT Documentation.
+   https://huggingface.co/docs/peft
+
+3. LoRA: Low-Rank Adaptation of Large Language Models.
+   https://arxiv.org/abs/2106.09685
+
+4. Brazilian E-Commerce Public Dataset by Olist.
+   https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+
+5. Hugging Face Trainer Documentation.
+   https://huggingface.co/docs/transformers/main_classes/trainer
+
+================================================================================
+KẾT THÚC BÁO CÁO
+================================================================================

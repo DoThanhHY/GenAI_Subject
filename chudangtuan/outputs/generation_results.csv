@@ -1,0 +1,121 @@
+task,group_id,instruction,input_text,target_text,generated_text,number_preservation_rate
+report,kpi_scope_16,Viết một báo cáo kinh doanh ngắn bằng tiếng Việt từ KPI sau. Không tạo thêm số liệu.,"Phạm vi: tháng 2018-03
+Số đơn hàng: 7211
+Giá trị sản phẩm: 983213.44
+Giá trị đơn hàng trung bình: 136.35
+Thời gian giao hàng trung bình: 16.30 ngày
+Tỷ lệ giao trễ: 21.36%
+Điểm đánh giá trung bình: 3.75
+Tỷ lệ tích cực: 68.07%
+Tỷ lệ trung tính: 9.18%
+Tỷ lệ tiêu cực: 22.75%","Trong phạm vi tháng 2018-03, hệ thống ghi nhận 7211 đơn hàng với tổng giá trị sản phẩm 983213.44. Giá trị đơn hàng trung bình là 136.35. Thời gian giao hàng trung bình đạt 16.30 ngày và tỷ lệ giao trễ là 21.36%. Điểm đánh giá trung bình là 3.75. Phản hồi tích cực chiếm 68.07%, trong khi phản hồi tiêu cực chiếm 22.75%.","Trong phạm vi tháng 2018-03, hệ thống ghi nhận 7211 đơn hàng với tổng giá trị sản phẩm 983213.44. Giá trị đơn hàng trung bình là 136.35. Thời gian giao hàng trung bình đạt 16.30 ngày và tỷ lệ giao trễ là 21.36%. Điểm đánh giá trung bình là 3.75. Phản hồi tích cực chiếm 68.07%, trong khi phản hồi tiêu cực chiếm 22.75%.",0.9090909090909091
+recommendation,kpi_scope_16,Đề xuất đúng ba khuyến nghị kinh doanh dựa trên KPI sau. Các khuyến nghị phải gắn với dữ liệu và không tạo thêm số liệu.,"Phạm vi: tháng 2018-03
+Số đơn hàng: 7211
+Giá trị sản phẩm: 983213.44
+Giá trị đơn hàng trung bình: 136.35
+Thời gian giao hàng trung bình: 16.30 ngày
+Tỷ lệ giao trễ: 21.36%
+Điểm đánh giá trung bình: 3.75
+Tỷ lệ tích cực: 68.07%
+Tỷ lệ trung tính: 9.18%
+Tỷ lệ tiêu cực: 22.75%",1. Ưu tiên rà soát các tuyến vận chuyển và người bán có tỷ lệ giao trễ cao. 2. Phân tích chi tiết phản hồi tiêu cực để xác định lỗi sản phẩm và dịch vụ phổ biến. 3. Ưu tiên cải thiện các danh mục có điểm đánh giá thấp và doanh thu lớn.,1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,0.0
+report,kpi_scope_35,Viết một báo cáo kinh doanh ngắn bằng tiếng Việt từ KPI sau. Không tạo thêm số liệu.,"Phạm vi: bang PA
+Số đơn hàng: 975
+Giá trị sản phẩm: 178947.81
+Giá trị đơn hàng trung bình: 183.54
+Thời gian giao hàng trung bình: 23.77 ngày
+Tỷ lệ giao trễ: 12.37%
+Điểm đánh giá trung bình: 3.85
+Tỷ lệ tích cực: 70.27%
+Tỷ lệ trung tính: 10.19%
+Tỷ lệ tiêu cực: 19.54%","Trong phạm vi bang PA, hệ thống ghi nhận 975 đơn hàng với tổng giá trị sản phẩm 178947.81. Giá trị đơn hàng trung bình là 183.54. Thời gian giao hàng trung bình đạt 23.77 ngày và tỷ lệ giao trễ là 12.37%. Điểm đánh giá trung bình là 3.85. Phản hồi tích cực chiếm 70.27%, trong khi phản hồi tiêu cực chiếm 19.54%.","Trong phạm vi bang PA, hệ thống ghi nhận 975 đơn hàng với tổng giá trị sản phẩm 178947.81. Giá trị đơn hàng trung bình là 183.54. Thời gian giao hàng trung bình đạt 23.77 ngày và tỷ lệ giao trễ là 12.37%. Điểm đánh giá trung bình là 3.85. Phản hồi tích cực chiếm 70.27%, trong khi phản hồi tiêu cực chiếm 19.54%.",0.8888888888888888
+recommendation,kpi_scope_35,Đề xuất đúng ba khuyến nghị kinh doanh dựa trên KPI sau. Các khuyến nghị phải gắn với dữ liệu và không tạo thêm số liệu.,"Phạm vi: bang PA
+Số đơn hàng: 975
+Giá trị sản phẩm: 178947.81
+Giá trị đơn hàng trung bình: 183.54
+Thời gian giao hàng trung bình: 23.77 ngày
+Tỷ lệ giao trễ: 12.37%
+Điểm đánh giá trung bình: 3.85
+Tỷ lệ tích cực: 70.27%
+Tỷ lệ trung tính: 10.19%
+Tỷ lệ tiêu cực: 19.54%",1. Ưu tiên rà soát các tuyến vận chuyển và người bán có tỷ lệ giao trễ cao. 2. Phân tích chi tiết phản hồi tiêu cực để xác định lỗi sản phẩm và dịch vụ phổ biến. 3. Ưu tiên cải thiện các danh mục có điểm đánh giá thấp và doanh thu lớn.,1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,0.0
+report,kpi_scope_39,Viết một báo cáo kinh doanh ngắn bằng tiếng Việt từ KPI sau. Không tạo thêm số liệu.,"Phạm vi: bang PR
+Số đơn hàng: 5045
+Giá trị sản phẩm: 683083.76
+Giá trị đơn hàng trung bình: 135.40
+Thời gian giao hàng trung bình: 11.99 ngày
+Tỷ lệ giao trễ: 5.00%
+Điểm đánh giá trung bình: 4.18
+Tỷ lệ tích cực: 79.98%
+Tỷ lệ trung tính: 7.61%
+Tỷ lệ tiêu cực: 12.41%","Trong phạm vi bang PR, hệ thống ghi nhận 5045 đơn hàng với tổng giá trị sản phẩm 683083.76. Giá trị đơn hàng trung bình là 135.40. Thời gian giao hàng trung bình đạt 11.99 ngày và tỷ lệ giao trễ là 5.00%. Điểm đánh giá trung bình là 4.18. Phản hồi tích cực chiếm 79.98%, trong khi phản hồi tiêu cực chiếm 12.41%.","Trong phạm vi bang PR, hệ thống ghi nhận 5045 đơn hàng với tổng giá trị sản phẩm 683083.76. Giá trị đơn hàng trung bình là 135.40. Thời gian giao hàng trung bình đạt 11.99 ngày và tỷ lệ giao trễ là 5.00%. Điểm đánh giá trung bình là 4.18. Phản hồi tích cực chiếm 79.98%, trong khi phản hồi tiêu cực chiếm 12.41%.",0.8888888888888888
+recommendation,kpi_scope_39,Đề xuất đúng ba khuyến nghị kinh doanh dựa trên KPI sau. Các khuyến nghị phải gắn với dữ liệu và không tạo thêm số liệu.,"Phạm vi: bang PR
+Số đơn hàng: 5045
+Giá trị sản phẩm: 683083.76
+Giá trị đơn hàng trung bình: 135.40
+Thời gian giao hàng trung bình: 11.99 ngày
+Tỷ lệ giao trễ: 5.00%
+Điểm đánh giá trung bình: 4.18
+Tỷ lệ tích cực: 79.98%
+Tỷ lệ trung tính: 7.61%
+Tỷ lệ tiêu cực: 12.41%",1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,0.0
+report,kpi_scope_50,Viết một báo cáo kinh doanh ngắn bằng tiếng Việt từ KPI sau. Không tạo thêm số liệu.,"Phạm vi: danh mục health_beauty
+Số đơn hàng: 8810
+Giá trị sản phẩm: 1260402.23
+Giá trị đơn hàng trung bình: 143.06
+Thời gian giao hàng trung bình: 12.09 ngày
+Tỷ lệ giao trễ: 8.98%
+Điểm đánh giá trung bình: 4.18
+Tỷ lệ tích cực: 79.63%
+Tỷ lệ trung tính: 7.76%
+Tỷ lệ tiêu cực: 12.60%","Trong phạm vi danh mục health_beauty, hệ thống ghi nhận 8810 đơn hàng với tổng giá trị sản phẩm 1260402.23. Giá trị đơn hàng trung bình là 143.06. Thời gian giao hàng trung bình đạt 12.09 ngày và tỷ lệ giao trễ là 8.98%. Điểm đánh giá trung bình là 4.18. Phản hồi tích cực chiếm 79.63%, trong khi phản hồi tiêu cực chiếm 12.60%.","Trong phạm vi danh mục health_beauty, hệ thống ghi nhận 8810 đơn hàng với tổng giá trị sản phẩm 1260402.23. Giá trị đơn hàng trung bình là 143.06. Thời gian giao hàng trung bình đạt 12.09 ngày và tỷ lệ giao trễ là 8.98%. Điểm đánh giá trung bình là 4.18. Phản hồi tích cực chiếm 79.63%, trong khi phản hồi tiêu cực chiếm 12.60%.",0.8888888888888888
+recommendation,kpi_scope_50,Đề xuất đúng ba khuyến nghị kinh doanh dựa trên KPI sau. Các khuyến nghị phải gắn với dữ liệu và không tạo thêm số liệu.,"Phạm vi: danh mục health_beauty
+Số đơn hàng: 8810
+Giá trị sản phẩm: 1260402.23
+Giá trị đơn hàng trung bình: 143.06
+Thời gian giao hàng trung bình: 12.09 ngày
+Tỷ lệ giao trễ: 8.98%
+Điểm đánh giá trung bình: 4.18
+Tỷ lệ tích cực: 79.63%
+Tỷ lệ trung tính: 7.76%
+Tỷ lệ tiêu cực: 12.60%",1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,0.0
+report,kpi_scope_54,Viết một báo cáo kinh doanh ngắn bằng tiếng Việt từ KPI sau. Không tạo thêm số liệu.,"Phạm vi: danh mục housewares
+Số đơn hàng: 5812
+Giá trị sản phẩm: 629479.04
+Giá trị đơn hàng trung bình: 108.31
+Thời gian giao hàng trung bình: 11.11 ngày
+Tỷ lệ giao trễ: 7.04%
+Điểm đánh giá trung bình: 4.15
+Tỷ lệ tích cực: 78.63%
+Tỷ lệ trung tính: 8.47%
+Tỷ lệ tiêu cực: 12.89%","Trong phạm vi danh mục housewares, hệ thống ghi nhận 5812 đơn hàng với tổng giá trị sản phẩm 629479.04. Giá trị đơn hàng trung bình là 108.31. Thời gian giao hàng trung bình đạt 11.11 ngày và tỷ lệ giao trễ là 7.04%. Điểm đánh giá trung bình là 4.15. Phản hồi tích cực chiếm 78.63%, trong khi phản hồi tiêu cực chiếm 12.89%.","Trong phạm vi danh mục housewares, hệ thống ghi nhận 5812 đơn hàng với tổng giá trị sản phẩm 629479.04. Giá trị đơn hàng trung bình là 108.31. Thời gian giao hàng trung bình đạt 11.11 ngày và tỷ lệ giao trễ là 7.04%. Điểm đánh giá trung bình là 4.15. Phản hồi tích cực chiếm 78.63%, trong khi phản hồi tiêu cực chiếm 12.89%.",0.8888888888888888
+recommendation,kpi_scope_54,Đề xuất đúng ba khuyến nghị kinh doanh dựa trên KPI sau. Các khuyến nghị phải gắn với dữ liệu và không tạo thêm số liệu.,"Phạm vi: danh mục housewares
+Số đơn hàng: 5812
+Giá trị sản phẩm: 629479.04
+Giá trị đơn hàng trung bình: 108.31
+Thời gian giao hàng trung bình: 11.11 ngày
+Tỷ lệ giao trễ: 7.04%
+Điểm đánh giá trung bình: 4.15
+Tỷ lệ tích cực: 78.63%
+Tỷ lệ trung tính: 8.47%
+Tỷ lệ tiêu cực: 12.89%",1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,0.0
+report,kpi_scope_75,Viết một báo cáo kinh doanh ngắn bằng tiếng Việt từ KPI sau. Không tạo thêm số liệu.,"Phạm vi: danh mục books_general_interest
+Số đơn hàng: 511
+Giá trị sản phẩm: 46940.04
+Giá trị đơn hàng trung bình: 91.86
+Thời gian giao hàng trung bình: 11.55 ngày
+Tỷ lệ giao trễ: 6.88%
+Điểm đánh giá trung bình: 4.46
+Tỷ lệ tích cực: 88.36%
+Tỷ lệ trung tính: 3.35%
+Tỷ lệ tiêu cực: 8.28%","Trong phạm vi danh mục books_general_interest, hệ thống ghi nhận 511 đơn hàng với tổng giá trị sản phẩm 46940.04. Giá trị đơn hàng trung bình là 91.86. Thời gian giao hàng trung bình đạt 11.55 ngày và tỷ lệ giao trễ là 6.88%. Điểm đánh giá trung bình là 4.46. Phản hồi tích cực chiếm 88.36%, trong khi phản hồi tiêu cực chiếm 8.28%.","Trong phạm vi danh mục books_general_interest, hệ thống ghi nhận 511 đơn hàng với tổng giá trị sản phẩm 46940.04. Giá trị đơn hàng trung bình là 91.86. Thời gian giao hàng trung bình đạt 11.55 ngày và tỷ lệ giao trễ là 6.88%. Điểm đánh giá trung bình là 4.46. Phản hồi tích cực chiếm 88.36%, trong khi phản hồi tiêu cực chiếm 8.28%.",0.8888888888888888
+recommendation,kpi_scope_75,Đề xuất đúng ba khuyến nghị kinh doanh dựa trên KPI sau. Các khuyến nghị phải gắn với dữ liệu và không tạo thêm số liệu.,"Phạm vi: danh mục books_general_interest
+Số đơn hàng: 511
+Giá trị sản phẩm: 46940.04
+Giá trị đơn hàng trung bình: 91.86
+Thời gian giao hàng trung bình: 11.55 ngày
+Tỷ lệ giao trễ: 6.88%
+Điểm đánh giá trung bình: 4.46
+Tỷ lệ tích cực: 88.36%
+Tỷ lệ trung tính: 3.35%
+Tỷ lệ tiêu cực: 8.28%",1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,1. Tiếp tục duy trì hiệu quả giao hàng và theo dõi sớm các đơn có nguy cơ trễ. 2. Duy trì hoạt động chăm sóc khách hàng và phản hồi sớm các đánh giá chưa hài lòng. 3. Khai thác các danh mục có điểm đánh giá cao để xây dựng chiến dịch bán hàng.,0.0

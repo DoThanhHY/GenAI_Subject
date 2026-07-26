@@ -1,0 +1,38 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env
+
+# VS Code
+.vscode/
+
+# Models
+models/*
+# !models/.gitkeep
+
+# Generated outputs
+outputs/figures/*
+outputs/tables/*
+outputs/reports/*
+outputs/predictions/*
+outputs/logs/*
+
+# Processed data
+data/processed/*
+
+# Raw large datasets
+data/raw/*.csv
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.safetensors
+notebooks/models/

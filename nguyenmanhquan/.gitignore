@@ -1,0 +1,13 @@
+# Bỏ qua các file dữ liệu quá nặng (vượt quá giới hạn 100MB của GitHub)
+DataSet/
+*.csv
+
+# Bỏ qua thư mục chứa trọng số mô hình (1.2GB)
+mo_hinh_mt5_olist/
+*.bin
+*.safetensors
+
+# Bỏ qua các file cấu hình hệ thống
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/

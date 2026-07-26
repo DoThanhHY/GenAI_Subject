@@ -1,0 +1,17 @@
+# Ignore large model directory
+model/
+checkpoints/
+
+# Ignore Kaggle API key
+kaggle.json
+
+# Ignore raw/processed datasets
+dataset/
+data/
+
+# Ignore python cache
+__pycache__/
+*.pyc
+
+# Ignore scratch files
+scratch/

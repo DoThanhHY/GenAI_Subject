@@ -1,0 +1,65 @@
+project:
+  name: olist-sentiment-en
+  version: v1
+
+dataset:
+  source_file: ../data/raw/olist/olist_order_reviews_dataset.csv
+  cleaned_file: ../data/interim/olist/reviews_cleaned_pt.parquet
+  translated_file: ../data/interim/olist/reviews_translated_en.parquet
+  processed_dir: ../data/processed/olist_sentiment_en
+  source_text_column: text_pt
+  training_text_column: text_en
+  score_column: review_score
+  label_column: label
+  labels:
+    negative: 0
+    neutral: 1
+    positive: 2
+
+translation:
+  enabled: true
+  model_name: facebook/nllb-200-distilled-600M
+  source_language: por_Latn
+  target_language: eng_Latn
+  batch_size: 16
+  max_source_length: 128
+  max_target_length: 128
+  translate_unique_only: true
+  cache_file: ../data/interim/olist/translation_cache.parquet
+  device: auto
+  torch_dtype: float16
+
+model:
+  base_model: distilbert-base-uncased
+  max_length: 256
+  number_of_labels: 3
+
+training:
+  output_dir: ../models/english-sentiment/v1
+  epochs: 4
+  train_batch_size: 32
+  evaluation_batch_size: 64
+  learning_rate: 0.00002
+  weight_decay: 0.01
+  warmup_ratio: 0.10
+  gradient_accumulation_steps: 1
+  use_class_weights: true
+  early_stopping_patience: 2
+  metric_for_best_model: macro_f1
+  greater_is_better: true
+  seed: 42
+
+split:
+  train: 0.80
+  validation: 0.10
+  test: 0.10
+  stratify_column: label
+  group_column: duplicate_group_id
+  random_seed: 42
+
+evaluation:
+  metrics_file: ../models/english-sentiment/v1/metrics.json
+
+registry:
+  registry_file: ../models/registry/registry.json
+  require_manual_promotion: true

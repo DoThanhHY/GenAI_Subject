@@ -1,0 +1,19 @@
+{
+  "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "quick_mode": false,
+  "train_samples": 9723,
+  "validation_samples": 1221,
+  "test_samples": 1214,
+  "baseline_accuracy": 0.781198003327787,
+  "baseline_macro_f1": 0.6376773483035342,
+  "qwen_accuracy": 0.8535773710482529,
+  "qwen_macro_f1": 0.655640337303752,
+  "qwen_valid_output_rate": 1.0,
+  "generation_rouge": {
+    "rouge1": 0.9351297405189621,
+    "rouge2": 0.8757575757575756,
+    "rougeL": 0.8992015968063872,
+    "rougeLsum": 0.8992015968063872
+  },
+  "number_preservation_rate": 0.4461279461279461
+}

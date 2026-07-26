@@ -1,0 +1,1646 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  12pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{Noto Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{BÁO CÁO BÀI TẬP LỚN NỀN TẢNG AI TẠO
+SINH}\label{buxe1o-cuxe1o-buxe0i-tux1eadp-lux1edbn-nux1ec1n-tux1ea3ng-ai-tux1ea1o-sinh}
+
+\subsection{PHÂN TÍCH DỮ LIỆU, SINH BÁO CÁO BÁN HÀNG VÀ PHÂN TÍCH CẢM
+XÚC PHẢN HỒI KHÁCH HÀNG BẰNG
+mT5-SMALL}\label{phuxe2n-tuxedch-dux1eef-liux1ec7u-sinh-buxe1o-cuxe1o-buxe1n-huxe0ng-vuxe0-phuxe2n-tuxedch-cux1ea3m-xuxfac-phux1ea3n-hux1ed3i-khuxe1ch-huxe0ng-bux1eb1ng-mt5-small}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{THÔNG TIN SINH VIÊN}\label{thuxf4ng-tin-sinh-viuxean}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nhóm:} 12
+\item
+  \textbf{Thành viên:} Nguyễn Thành Trung
+\item
+  \textbf{Vị trí trong nhóm:} Thành viên số 5
+\item
+  \textbf{Môn học:} Nền tảng AI tạo sinh
+\item
+  \textbf{Tên đề tài:} Phân tích dữ liệu và báo cáo: tạo báo cáo, tóm
+  tắt dữ liệu bán hàng và phân tích cảm xúc từ phản hồi khách hàng
+\item
+  \textbf{Dataset:} Brazilian E-Commerce Public Dataset by Olist
+\item
+  \textbf{Mô hình:} \texttt{google/mt5-small}
+\item
+  \textbf{Nền tảng:} Google Colab
+\item
+  \textbf{Ngôn ngữ lập trình:} Python
+\item
+  \textbf{Giảng viên hướng dẫn:} \texttt{{[}Điền\ tên\ giảng\ viên{]}}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{TÓM TẮT}\label{tuxf3m-tux1eaft}
+
+Đề tài xây dựng một hệ thống AI tạo sinh đa nhiệm có khả năng phân tích
+cảm xúc phản hồi khách hàng, sinh báo cáo bán hàng từ dữ liệu có cấu
+trúc và tóm tắt tình hình kinh doanh. Dataset được sử dụng là Brazilian
+E-Commerce Public Dataset by Olist, bao gồm dữ liệu đơn hàng, sản phẩm,
+khách hàng, vận chuyển và đánh giá.
+
+Hệ thống sử dụng Pandas để làm sạch, liên kết dữ liệu và tính toán các
+KPI. Dữ liệu sau xử lý được chuyển sang định dạng text-to-text để
+fine-tune mô hình \texttt{google/mt5-small}. Một checkpoint duy nhất học
+ba tác vụ thông qua các tiền tố \texttt{phan\_tich\_cam\_xuc:},
+\texttt{tao\_bao\_cao:} và \texttt{tom\_tat:}.
+
+Lần huấn luyện chính thức sử dụng 2.000 review cho mỗi lớp cảm xúc, tổng
+cộng 6.000 mẫu sentiment cân bằng. Toàn bộ dataset đa nhiệm có
+\textbf{8,008 mẫu}, được chia thành \textbf{6,406 mẫu train},
+\textbf{801 mẫu validation} và \textbf{801 mẫu test}. Mô hình được full
+fine-tuning trong \textbf{2 epoch}.
+
+Kết quả sentiment đạt \textbf{Accuracy 63.60\%}, \textbf{Macro F1
+61.63\%} và \textbf{valid output rate 100.00\%}. Tác vụ sinh văn bản đạt
+\textbf{ROUGE-1 88.04\%}, \textbf{ROUGE-2 86.23\%}, \textbf{ROUGE-L
+86.99\%}, \textbf{ROUGE-Lsum 87.00\%} và \textbf{number preservation
+rate 66.62\%}.
+
+Phân tích sâu 80 mẫu generation cho thấy summary hoạt động tốt hơn
+report: \textbf{24/36 summary trùng hoàn toàn với target}, trong khi
+\textbf{44/44 report ngắn hơn target}. Nguyên nhân chính là lần train và
+đánh giá thực tế sử dụng \texttt{MAX\_TARGET\_LENGTH\ =\ 144}, chưa đủ
+cho báo cáo dài có đầy đủ phần phân tích và khuyến nghị.
+
+\textbf{Từ khóa:} Generative AI, mT5, Olist, sentiment analysis, text
+generation, sales report, summarization, multi-task learning.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{1. GIỚI THIỆU}\label{1-giux1edbi-thiux1ec7u}
+
+\subsection{1.1. Bối cảnh}\label{11-bux1ed1i-cux1ea3nh}
+
+Các hệ thống thương mại điện tử tạo ra lượng dữ liệu lớn từ đơn hàng,
+sản phẩm, thanh toán, vận chuyển và phản hồi khách hàng. Việc tổng hợp
+thủ công tốn thời gian, khó cập nhật thường xuyên và dễ xảy ra sai sót.
+
+AI tạo sinh có thể chuyển dữ liệu có cấu trúc thành văn bản tự nhiên.
+Khi kết hợp với công cụ phân tích dữ liệu, mô hình có thể hỗ trợ tạo báo
+cáo, tóm tắt xu hướng và diễn giải kết quả kinh doanh.
+
+\subsection{1.2. Lý do chọn đề
+tài}\label{12-luxfd-do-chux1ecdn-ux111ux1ec1-tuxe0i}
+
+Đề tài thể hiện nhiều nội dung quan trọng của môn học:
+
+\begin{itemize}
+\tightlist
+\item
+  Xử lý dữ liệu thực tế nhiều bảng.
+\item
+  Phân tích dữ liệu bán hàng.
+\item
+  Phân tích cảm xúc đa ngôn ngữ.
+\item
+  Fine-tune mô hình sinh văn bản.
+\item
+  Học đa nhiệm.
+\item
+  Đánh giá cả phân loại và sinh văn bản.
+\item
+  Kiểm tra khả năng giữ nguyên số liệu.
+\item
+  Triển khai trên Google Colab.
+\end{itemize}
+
+\subsection{1.3. Mục tiêu}\label{13-mux1ee5c-tiuxeau}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Phân tích cảm xúc review tiếng Bồ Đào Nha.
+\item
+  Sinh nhãn cảm xúc bằng tiếng Việt.
+\item
+  Tính KPI bán hàng bằng Pandas.
+\item
+  Sinh báo cáo bán hàng bằng tiếng Việt.
+\item
+  Tóm tắt tình hình kinh doanh.
+\item
+  Dùng một checkpoint cho ba tác vụ.
+\item
+  Lưu model để tái sử dụng.
+\item
+  Đánh giá bằng nhiều metric.
+\end{enumerate}
+
+\subsection{1.4. Phạm vi}\label{14-phux1ea1m-vi}
+
+\begin{itemize}
+\tightlist
+\item
+  Dataset Olist.
+\item
+  Dữ liệu giai đoạn 2016--2018.
+\item
+  Ba lớp cảm xúc.
+\item
+  Báo cáo theo tháng, bang và danh mục.
+\item
+  Fine-tuning \texttt{google/mt5-small}.
+\item
+  Đầu ra bằng tiếng Việt.
+\item
+  Review đầu vào chủ yếu bằng tiếng Bồ Đào Nha.
+\item
+  Không sử dụng API LLM trả phí.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{2. CƠ SỞ LÝ THUYẾT}\label{2-cux1a1-sux1edf-luxfd-thuyux1ebft}
+
+\subsection{2.1. AI tạo sinh}\label{21-ai-tux1ea1o-sinh}
+
+AI tạo sinh là nhóm mô hình có khả năng tạo nội dung mới. Trong đề tài,
+nội dung được tạo gồm nhãn cảm xúc, báo cáo và tóm tắt kinh doanh.
+
+\subsection{2.2. Transformer}\label{22-transformer}
+
+Transformer sử dụng attention để mô hình hóa quan hệ giữa các token. Đây
+là nền tảng của T5 và mT5.
+
+\subsection{2.3. T5 và text-to-text}\label{23-t5-vuxe0-text-to-text}
+
+T5 đưa các tác vụ NLP về một định dạng thống nhất:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{văn bản đầu vào → văn bản đầu ra}
+\end{Highlighting}
+\end{Shaded}
+
+Ví dụ:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{phan\_tich\_cam\_xuc: Produto excelente}
+\NormalTok{→ tích cực}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{2.4. mT5}\label{24-mt5}
+
+mT5 là phiên bản đa ngôn ngữ của T5. \texttt{google/mt5-small} được chọn
+vì:
+
+\begin{itemize}
+\tightlist
+\item
+  Hỗ trợ nhiều ngôn ngữ.
+\item
+  Có thể xử lý tiếng Bồ Đào Nha.
+\item
+  Có thể sinh tiếng Việt.
+\item
+  Phù hợp các tác vụ text-to-text.
+\item
+  Nhẹ hơn các LLM 7B.
+\item
+  Có thể fine-tune trên Google Colab.
+\end{itemize}
+
+\subsection{2.5. Kiến trúc
+encoder--decoder}\label{25-kiux1ebfn-truxfac-encoderdecoder}
+
+\begin{itemize}
+\tightlist
+\item
+  Encoder đọc input.
+\item
+  Decoder sinh output.
+\item
+  Phù hợp phân loại dưới dạng sinh nhãn.
+\item
+  Phù hợp tóm tắt.
+\item
+  Phù hợp sinh báo cáo.
+\end{itemize}
+
+\subsection{2.6. Học đa nhiệm}\label{26-hux1ecdc-ux111a-nhiux1ec7m}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Tác vụ & Tiền tố \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Phân tích cảm xúc & \texttt{phan\_tich\_cam\_xuc:} \\
+Sinh báo cáo & \texttt{tao\_bao\_cao:} \\
+Tóm tắt & \texttt{tom\_tat:} \\
+\end{longtable}
+
+\subsection{2.7. Weak labeling}\label{27-weak-labeling}
+
+\begin{longtable}[]{@{}rl@{}}
+\toprule\noalign{}
+Điểm review & Nhãn \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1--2 & tiêu cực \\
+3 & trung tính \\
+4--5 & tích cực \\
+\end{longtable}
+
+Weak labeling giúp tạo nhanh dữ liệu nhưng có thể xuất hiện trường hợp
+số sao không phản ánh hoàn toàn nội dung review.
+
+\subsection{2.8. Sinh báo cáo từ dữ liệu có cấu
+trúc}\label{28-sinh-buxe1o-cuxe1o-tux1eeb-dux1eef-liux1ec7u-cuxf3-cux1ea5u-truxfac}
+
+Pipeline được tách làm hai phần:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Pandas tính KPI → mT5 diễn giải thành văn bản}
+\end{Highlighting}
+\end{Shaded}
+
+Mô hình không được giao trực tiếp việc tính toán từ dữ liệu thô, nhờ đó
+giảm lỗi số học.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{3. GIỚI THIỆU BÀI
+TOÁN}\label{3-giux1edbi-thiux1ec7u-buxe0i-touxe1n}
+
+\subsection{3.1. Tác vụ sentiment}\label{31-tuxe1c-vux1ee5-sentiment}
+
+\subsubsection{Input}\label{input}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{phan\_tich\_cam\_xuc:}
+\NormalTok{Chỉ trả về một nhãn gồm tích cực, trung tính hoặc tiêu cực.}
+\NormalTok{Phản hồi: O produto chegou rápido.}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Output}\label{output}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tích cực}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{3.2. Tác vụ report}\label{32-tuxe1c-vux1ee5-report}
+
+Input gồm phạm vi và các KPI bán hàng. Output là một báo cáo tiếng Việt.
+
+\subsection{3.3. Tác vụ summary}\label{33-tuxe1c-vux1ee5-summary}
+
+Input tương tự report nhưng output ngắn hơn, chỉ giữ các KPI quan trọng
+và một khuyến nghị.
+
+\subsection{3.4. Yêu cầu nghiệp
+vụ}\label{34-yuxeau-cux1ea7u-nghiux1ec7p-vux1ee5}
+
+\begin{itemize}
+\tightlist
+\item
+  Không tự thay đổi số liệu.
+\item
+  Kết quả sentiment chỉ trả một nhãn.
+\item
+  Báo cáo bằng tiếng Việt.
+\item
+  Model có thể lưu và tải lại.
+\item
+  Có metric đánh giá.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{4. DỮ LIỆU OLIST}\label{4-dux1eef-liux1ec7u-olist}
+
+\subsection{4.1. Tổng quan}\label{41-tux1ed5ng-quan}
+
+Brazilian E-Commerce Public Dataset by Olist chứa khoảng 100.000 đơn
+hàng trong giai đoạn 2016--2018.
+
+\subsection{4.2. Các bảng sử
+dụng}\label{42-cuxe1c-bux1ea3ng-sux1eed-dux1ee5ng}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+File & Vai trò \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{olist\_orders\_dataset.csv} & Thời gian và trạng thái đơn \\
+\texttt{olist\_order\_items\_dataset.csv} & Giá, phí vận chuyển, sản
+phẩm \\
+\texttt{olist\_order\_reviews\_dataset.csv} & Điểm sao và review \\
+\texttt{olist\_customers\_dataset.csv} & Thành phố và bang \\
+\texttt{olist\_products\_dataset.csv} & Danh mục sản phẩm \\
+\texttt{product\_category\_name\_translation.csv} & Tên danh mục tiếng
+Anh \\
+\end{longtable}
+
+\subsection{4.3. Khóa liên kết}\label{43-khuxf3a-liuxean-kux1ebft}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{order\_id}
+\item
+  \texttt{customer\_id}
+\item
+  \texttt{product\_id}
+\end{itemize}
+
+\subsection{4.4. Làm sạch review}\label{44-luxe0m-sux1ea1ch-review}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Điền chuỗi rỗng cho giá trị thiếu.
+\item
+  Gộp tiêu đề và nội dung review.
+\item
+  Chuẩn hóa khoảng trắng.
+\item
+  Loại review quá ngắn.
+\item
+  Giới hạn độ dài.
+\item
+  Gán nhãn từ review score.
+\end{enumerate}
+
+\subsection{4.5. Tránh nhân đôi doanh
+thu}\label{45-truxe1nh-nhuxe2n-ux111uxf4i-doanh-thu}
+
+Order items và review được tổng hợp theo \texttt{order\_id} trước khi
+nối với orders và customers.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{5. PHÂN TÍCH DỮ LIỆU VÀ
+KPI}\label{5-phuxe2n-tuxedch-dux1eef-liux1ec7u-vuxe0-kpi}
+
+\subsection{5.1. Các KPI}\label{51-cuxe1c-kpi}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+KPI & Ý nghĩa \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{total\_orders} & Số đơn duy nhất \\
+\texttt{revenue} & Tổng giá sản phẩm và phí vận chuyển \\
+\texttt{total\_products} & Tổng sản phẩm \\
+\texttt{aov} & Giá trị đơn trung bình \\
+\texttt{cancelled\_rate} & Tỷ lệ hủy \\
+\texttt{average\_review} & Điểm review trung bình \\
+\texttt{positive\_rate} & Tỷ lệ tích cực \\
+\texttt{negative\_rate} & Tỷ lệ tiêu cực \\
+\texttt{average\_delivery\_days} & Thời gian giao trung bình \\
+\texttt{late\_rate} & Tỷ lệ giao trễ \\
+\end{longtable}
+
+\subsection{5.2. Công thức AOV}\label{52-cuxf4ng-thux1ee9c-aov}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{AOV = Tổng doanh thu / Tổng số đơn hàng}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{5.3. Các nguồn KPI}\label{53-cuxe1c-nguux1ed3n-kpi}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Theo tháng toàn hệ thống.
+\item
+  Theo tháng và bang.
+\item
+  Theo tháng và danh mục sản phẩm.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{6. THIẾT KẾ DATASET ĐA
+NHIỆM}\label{6-thiux1ebft-kux1ebf-dataset-ux111a-nhiux1ec7m}
+
+\subsection{6.1. Cấu trúc}\label{61-cux1ea5u-truxfac}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{task}
+\NormalTok{input\_text}
+\NormalTok{target\_text}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{6.2. Sentiment}\label{62-sentiment}
+
+\begin{itemize}
+\tightlist
+\item
+  2.000 tích cực.
+\item
+  2.000 trung tính.
+\item
+  2.000 tiêu cực.
+\item
+  Tổng: \textbf{6.000 mẫu}.
+\end{itemize}
+
+\subsection{6.3. Report và summary}\label{63-report-vuxe0-summary}
+
+Tổng dataset đa nhiệm thực tế có \textbf{8,008 mẫu}. Sau khi trừ 6.000
+sentiment, còn \textbf{2,008 mẫu generation}.
+
+Vì mỗi nhóm KPI tạo một report và một summary, số mẫu được suy ra theo
+cặp:
+
+\begin{itemize}
+\tightlist
+\item
+  Report: khoảng \textbf{1,004 mẫu}.
+\item
+  Summary: khoảng \textbf{1,004 mẫu}.
+\end{itemize}
+
+\subsection{6.4. Chia dữ liệu thực
+tế}\label{64-chia-dux1eef-liux1ec7u-thux1ef1c-tux1ebf}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Tập & Số mẫu & Tỷ lệ \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Train & 6,406 & 80.00\% \\
+Validation & 801 & 10.00\% \\
+Test & 801 & 10.00\% \\
+\textbf{Tổng} & \textbf{8,008} & \textbf{100\%} \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{7. THIẾT KẾ BÁO CÁO ĐẦU
+RA}\label{7-thiux1ebft-kux1ebf-buxe1o-cuxe1o-ux111ux1ea7u-ra}
+
+Target report trong lần train thực tế gồm:
+
+\begin{itemize}
+\tightlist
+\item
+  Số đơn và sản phẩm.
+\item
+  Doanh thu và AOV.
+\item
+  Điểm đánh giá.
+\item
+  Tỷ lệ tích cực và tiêu cực.
+\item
+  Thời gian giao.
+\item
+  Tỷ lệ giao trễ.
+\item
+  Tỷ lệ hủy.
+\item
+  Một khuyến nghị.
+\end{itemize}
+
+Tuy nhiên, target dài và lần train dùng
+\texttt{MAX\_TARGET\_LENGTH\ =\ 144}, vì vậy nhiều target hoặc output
+report bị cắt trước khi hoàn tất.
+
+Phiên bản cải tiến nên tăng độ dài lên 256 token và tách rõ bốn phần:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Tổng quan.
+\item
+  Phân tích khách hàng.
+\item
+  Phân tích vận hành.
+\item
+  Khuyến nghị.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{8. KIẾN TRÚC HỆ
+THỐNG}\label{8-kiux1ebfn-truxfac-hux1ec7-thux1ed1ng}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Olist CSV}
+\NormalTok{    │}
+\NormalTok{    ▼}
+\NormalTok{Pandas đọc dữ liệu}
+\NormalTok{    │}
+\NormalTok{    ▼}
+\NormalTok{Làm sạch và liên kết}
+\NormalTok{    │}
+\NormalTok{    ├──────────────┐}
+\NormalTok{    ▼              ▼}
+\NormalTok{Review          Dữ liệu bán hàng}
+\NormalTok{    │              │}
+\NormalTok{Gán nhãn       Tính KPI}
+\NormalTok{    │              │}
+\NormalTok{    └──────┬───────┘}
+\NormalTok{           ▼}
+\NormalTok{Dataset đa nhiệm}
+\NormalTok{           │}
+\NormalTok{           ▼}
+\NormalTok{Tokenizer mT5}
+\NormalTok{           │}
+\NormalTok{           ▼}
+\NormalTok{Full fine{-}tune mT5{-}small}
+\NormalTok{           │}
+\NormalTok{  ┌────────┼────────┐}
+\NormalTok{  ▼        ▼        ▼}
+\NormalTok{Sentiment Report Summary}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{9. ỨNG DỤNG MÔ HÌNH VÀ PHƯƠNG
+PHÁP}\label{9-ux1ee9ng-dux1ee5ng-muxf4-huxecnh-vuxe0-phux1b0ux1a1ng-phuxe1p}
+
+\subsection{9.1. Base model}\label{91-base-model}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{google/mt5{-}small}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{9.2. Phương pháp
+train}\label{92-phux1b0ux1a1ng-phuxe1p-train}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Full fine{-}tuning}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{9.3. Cấu hình thực tế của lần
+train}\label{93-cux1ea5u-huxecnh-thux1ef1c-tux1ebf-cux1ee7a-lux1ea7n-train}
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Tham số & Giá trị \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Model & \texttt{google/mt5-small} \\
+Kiến trúc & \texttt{encoder-decoder\ text-to-text} \\
+Phương pháp & \texttt{full\ fine-tuning} \\
+QUICK\_MODE & \texttt{False} \\
+Epoch & 2 \\
+Train batch size & 4 \\
+Gradient accumulation & 2 \\
+Effective batch size & 8 \\
+Learning rate & \texttt{0.0003} \\
+Max input length & 256 \\
+Max target length & 144 \\
+Seed & 42 \\
+\end{longtable}
+
+\subsection{9.4. Cấu hình sinh trong lần đánh
+giá}\label{94-cux1ea5u-huxecnh-sinh-trong-lux1ea7n-ux111uxe1nh-giuxe1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{max\_new\_tokens }\OperatorTok{=} \DecValTok{144}
+\NormalTok{num\_beams }\OperatorTok{=} \DecValTok{2}
+\NormalTok{do\_sample }\OperatorTok{=} \VariableTok{False}
+\NormalTok{repetition\_penalty }\OperatorTok{=} \FloatTok{1.1}
+\NormalTok{early\_stopping }\OperatorTok{=} \VariableTok{True}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{9.5. Cấu hình đề xuất sau cải
+tiến}\label{95-cux1ea5u-huxecnh-ux111ux1ec1-xuux1ea5t-sau-cux1ea3i-tiux1ebfn}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{MAX\_INPUT\_LENGTH }\OperatorTok{=} \DecValTok{320}
+\NormalTok{MAX\_TARGET\_LENGTH }\OperatorTok{=} \DecValTok{256}
+\NormalTok{max\_new\_tokens }\OperatorTok{=} \DecValTok{256}
+\end{Highlighting}
+\end{Shaded}
+
+Đây là cấu hình đề xuất, chưa phải cấu hình tạo ra các metric trong báo
+cáo này.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{10. QUY TRÌNH THỰC
+NGHIỆM}\label{10-quy-truxecnh-thux1ef1c-nghiux1ec7m}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Cài thư viện.
+\item
+  Kiểm tra GPU.
+\item
+  Mount Google Drive.
+\item
+  Tải Olist từ Kaggle.
+\item
+  Đọc và làm sạch dữ liệu.
+\item
+  Tính KPI.
+\item
+  Tạo dataset đa nhiệm.
+\item
+  Chia train/validation/test.
+\item
+  Tải tokenizer và mT5-small.
+\item
+  Token hóa.
+\item
+  Tạo \texttt{Seq2SeqTrainer}.
+\item
+  Train 2 epoch.
+\item
+  Đánh giá sentiment.
+\item
+  Đánh giá generation.
+\item
+  Lưu model, metadata và kết quả.
+\end{enumerate}
+
+\subsection{10.1. Thông tin loss}\label{101-thuxf4ng-tin-loss}
+
+Các file output được cung cấp không chứa:
+
+\begin{itemize}
+\tightlist
+\item
+  Training loss cuối.
+\item
+  Validation loss tốt nhất.
+\item
+  Thời gian train.
+\item
+  Best epoch.
+\end{itemize}
+
+Do đó báo cáo không tự tạo các số liệu này. Cần lấy thêm
+\texttt{trainer\_state.json} hoặc lịch sử log từ checkpoint để bổ sung.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{11. KẾT QUẢ ĐÁNH
+GIÁ}\label{11-kux1ebft-quux1ea3-ux111uxe1nh-giuxe1}
+
+\subsection{11.1. Quy mô dataset}\label{111-quy-muxf4-dataset}
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Thông tin & Kết quả \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tổng mẫu đa nhiệm & 8,008 \\
+Mẫu sentiment & 6.000 \\
+Mẫu report suy ra theo cặp & 1,004 \\
+Mẫu summary suy ra theo cặp & 1,004 \\
+Train & 6,406 \\
+Validation & 801 \\
+Test & 801 \\
+\end{longtable}
+
+\subsection{11.2. Kết quả
+sentiment}\label{112-kux1ebft-quux1ea3-sentiment}
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Chỉ số & Kết quả \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Accuracy & 0.6360 --- 63.60\% \\
+Macro F1 & 0.6163 --- 61.63\% \\
+Valid output rate & 1.0000 --- 100.00\% \\
+F1 lớp tiêu cực & Chưa được lưu \\
+F1 lớp trung tính & Chưa được lưu \\
+F1 lớp tích cực & Chưa được lưu \\
+Confusion Matrix & Chưa được xuất trong file kết quả \\
+\end{longtable}
+
+\subsubsection{Nhận xét}\label{nhux1eadn-xuxe9t}
+
+\begin{itemize}
+\tightlist
+\item
+  Valid output rate đạt 100\%, nghĩa là model luôn sinh một nhãn hợp lệ.
+\item
+  Accuracy đạt 63,60\%.
+\item
+  Macro F1 đạt 61,63\%.
+\item
+  Macro F1 thấp hơn Accuracy, cho thấy hiệu quả giữa các lớp chưa hoàn
+  toàn đồng đều.
+\item
+  Cần lưu classification report và confusion matrix ở lần chạy tiếp theo
+  để xác định lớp dễ nhầm nhất.
+\end{itemize}
+
+\subsection{11.3. Kết quả
+generation}\label{113-kux1ebft-quux1ea3-generation}
+
+Tập đánh giá generation gồm \textbf{80 mẫu}:
+
+\begin{itemize}
+\tightlist
+\item
+  Report: \textbf{44 mẫu}.
+\item
+  Summary: \textbf{36 mẫu}.
+\end{itemize}
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Chỉ số & Kết quả \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ROUGE-1 & 0.8804 --- 88.04\% \\
+ROUGE-2 & 0.8623 --- 86.23\% \\
+ROUGE-L & 0.8699 --- 86.99\% \\
+ROUGE-Lsum & 0.8700 --- 87.00\% \\
+Number preservation rate & 0.6662 --- 66.62\% \\
+\end{longtable}
+
+\subsection{11.4. Phân tích theo từng tác
+vụ}\label{114-phuxe2n-tuxedch-theo-tux1eebng-tuxe1c-vux1ee5}
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Chỉ số & Report & Summary \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Số mẫu đánh giá & 44 & 36 \\
+Giữ số liệu trung bình & 83.36\% & 46.15\% \\
+Exact match rate & 0.00\% & 66.67\% \\
+Số exact match & 0/44 & 24/36 \\
+Độ dài output/target trung bình & 71.38\% & 98.88\% \\
+\end{longtable}
+
+\subsubsection{Nhận xét}\label{nhux1eadn-xuxe9t-1}
+
+\begin{itemize}
+\tightlist
+\item
+  ROUGE từ 86,23\% đến 88,04\% là cao.
+\item
+  Target được tạo theo template ổn định nên ROUGE có thể cao hơn chất
+  lượng thực tế.
+\item
+  Number preservation toàn bộ chỉ đạt 66,62\%.
+\item
+  Report giữ số tốt hơn summary vì report được yêu cầu nhắc nhiều KPI
+  hơn.
+\item
+  Summary có number preservation thấp hơn do chủ động lược bớt KPI,
+  không nhất thiết là bịa số.
+\item
+  24/36 summary trùng hoàn toàn với target.
+\item
+  Không report nào exact match.
+\item
+  44/44 report ngắn hơn target.
+\item
+  Report trung bình chỉ dài bằng 71.38\% target.
+\item
+  Giới hạn 144 token là nguyên nhân chính khiến report bị dừng giữa câu
+  hoặc thiếu khuyến nghị.
+\end{itemize}
+
+\subsection{11.5. Đánh giá thủ
+công}\label{115-ux111uxe1nh-giuxe1-thux1ee7-cuxf4ng}
+
+Chưa có file chấm thủ công. Nên chọn ít nhất 20 report và chấm theo
+thang 1--5:
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Tiêu chí & Điểm \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Đúng số liệu & Chưa đánh giá \\
+Đủ KPI quan trọng & Chưa đánh giá \\
+Mạch lạc & Chưa đánh giá \\
+Đúng tiếng Việt & Chưa đánh giá \\
+Có phân tích & Chưa đánh giá \\
+Có khuyến nghị & Chưa đánh giá \\
+Không dừng giữa câu & Chưa đánh giá \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{12. VÍ DỤ KẾT QUẢ THỰC
+TẾ}\label{12-vuxed-dux1ee5-kux1ebft-quux1ea3-thux1ef1c-tux1ebf}
+
+\subsection{12.1. Mẫu summary exact
+match}\label{121-mux1eabu-summary-exact-match}
+
+\subsubsection{Input}\label{input-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tom\_tat: Tóm tắt tình hình kinh doanh bằng tiếng Việt trong tối đa 90 từ và đưa ra một khuyến nghị. Phạm vi: tháng 2017{-}03 tại bang MG; số đơn hàng: 358; doanh thu: 50100.89 BRL; số sản phẩm: 412; giá trị đơn trung bình: 139.95 BRL; tỷ lệ hủy: 2.23\%; điểm đánh giá trung bình: 4.23; tỷ lệ tích cực: 81.56\%; tỷ lệ tiêu cực: 10.61\%; thời gian giao trung bình: 11.67 ngày; tỷ lệ giao trễ: 3.07\%.}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Target}\label{target}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Trong tháng 2017{-}03 tại bang MG, doanh thu đạt 50100.89 BRL từ 358 đơn hàng. Điểm đánh giá trung bình đạt 4.23, với 81.56\% phản hồi tích cực. Doanh nghiệp nên duy trì chất lượng dịch vụ và tiếp tục theo dõi các chỉ số khách hàng.}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Output}\label{output-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Trong tháng 2017{-}03 tại bang MG, doanh thu đạt 50100.89 BRL từ 358 đơn hàng. Điểm đánh giá trung bình đạt 4.23, với 81.56\% phản hồi tích cực. Doanh nghiệp nên duy trì chất lượng dịch vụ và tiếp tục theo dõi các chỉ số khách hàng.}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Nhận xét}\label{nhux1eadn-xuxe9t-2}
+
+\begin{itemize}
+\tightlist
+\item
+  Output trùng hoàn toàn target.
+\item
+  Number preservation rate của mẫu là 46.15\%.
+\item
+  Tỷ lệ này không đạt 100\% vì summary chỉ giữ một số KPI quan trọng,
+  không nhắc lại toàn bộ số trong input.
+\end{itemize}
+
+\subsection{12.2. Mẫu report tháng
+2018-08}\label{122-mux1eabu-report-thuxe1ng-2018-08}
+
+\subsubsection{Input}\label{input-2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tao\_bao\_cao: Viết báo cáo bằng tiếng Việt, giữ nguyên số liệu và có một khuyến nghị. Phạm vi: tháng 2018{-}08 của danh mục home\_appliances; số đơn hàng: 64; doanh thu: 7933.85 BRL; số sản phẩm: 65; giá trị đơn trung bình: 123.97 BRL; tỷ lệ hủy: 1.54\%; điểm đánh giá trung bình: 4.22; tỷ lệ tích cực: 83.08\%; tỷ lệ tiêu cực: 10.77\%; thời gian giao trung bình: 8.89 ngày; tỷ lệ giao trễ: 12.31\%.}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Target}\label{target-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Trong tháng 2018{-}08 của danh mục home\_appliances, hệ thống ghi nhận 64 đơn hàng và 65 sản phẩm. Tổng doanh thu đạt 7933.85 BRL, giá trị đơn hàng trung bình đạt 123.97 BRL. Điểm đánh giá trung bình là 4.22; phản hồi tích cực chiếm 83.08\% và phản hồi tiêu cực chiếm 10.77\%. Thời gian giao trung bình là 8.89 ngày, tỷ lệ giao trễ là 12.31\% và tỷ lệ hủy là 1.54\%. Doanh nghiệp nên duy trì chất lượng dịch vụ và tiếp tục theo dõi các chỉ số khách hàng.}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Output}\label{output-2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Trong tháng 2018{-}08 của danh mục home\_appliances, hệ thống ghi nhận 64 đơn hàng và 65 sản phẩm. Tổng doanh thu đạt 7933.85 BRL, giá trị đơn hàng trung bình đạt 123.97 BRL. Điểm đánh giá trung bình là 4.22; phản hồi tích cực chiếm 83.08\% và phản hồi tiêu cực chiếm 10.77\%. Thời gian giao trung bình là 8.89 ngày, tỷ lệ giao trễ}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Nhận xét}\label{nhux1eadn-xuxe9t-3}
+
+\begin{itemize}
+\tightlist
+\item
+  Model giữ được 83.33\% số liệu đầu vào.
+\item
+  Output dừng ở cụm ``tỷ lệ giao trễ''.
+\item
+  Model chưa sinh giá trị giao trễ, tỷ lệ hủy và khuyến nghị.
+\item
+  Đây là ví dụ trực tiếp cho hạn chế của
+  \texttt{max\_new\_tokens\ =\ 144}.
+\end{itemize}
+
+\subsection{12.3. Ví dụ sentiment}\label{123-vuxed-dux1ee5-sentiment}
+
+Output demo sentiment không được lưu trong các file kết quả đã cung cấp.
+Vì vậy báo cáo không tự tạo ví dụ dự đoán sentiment. Có thể chạy lại
+PHẦN 19 trong notebook và chèn output thật vào đây.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{13. CÁC KHÁM PHÁ VÀ ĐÓNG
+GÓP}\label{13-cuxe1c-khuxe1m-phuxe1-vuxe0-ux111uxf3ng-guxf3p}
+
+\subsection{13.1. Một model cho ba tác
+vụ}\label{131-mux1ed9t-model-cho-ba-tuxe1c-vux1ee5}
+
+Một checkpoint mT5 thực hiện sentiment, report và summary.
+
+\subsection{13.2. Cân bằng sentiment quan
+trọng}\label{132-cuxe2n-bux1eb1ng-sentiment-quan-trux1ecdng}
+
+2.000 review mỗi lớp giúp hạn chế thiên lệch về lớp tích cực.
+
+\subsection{13.3. Pandas nên chịu trách nhiệm tính
+KPI}\label{133-pandas-nuxean-chux1ecbu-truxe1ch-nhiux1ec7m-tuxednh-kpi}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Pandas tính toán → mT5 diễn giải}
+\end{Highlighting}
+\end{Shaded}
+
+Cách này đáng tin cậy hơn việc yêu cầu model tự tính từ dữ liệu thô.
+
+\subsection{13.4. Summary phù hợp với model nhỏ hơn report
+dài}\label{134-summary-phuxf9-hux1ee3p-vux1edbi-model-nhux1ecf-hux1a1n-report-duxe0i}
+
+Kết quả cho thấy 66,67\% summary exact match, trong khi toàn bộ report
+đều ngắn hơn target. Điều này cho thấy mT5-small xử lý tốt các đoạn
+ngắn, nhưng gặp khó khăn với báo cáo dài khi bị giới hạn token.
+
+\subsection{13.5. ROUGE chưa đủ để đánh giá báo
+cáo}\label{135-rouge-chux1b0a-ux111ux1ee7-ux111ux1ec3-ux111uxe1nh-giuxe1-buxe1o-cuxe1o}
+
+ROUGE cao nhưng report vẫn bị cắt. Vì vậy cần kết hợp:
+
+\begin{itemize}
+\tightlist
+\item
+  ROUGE.
+\item
+  Number preservation.
+\item
+  Structure complete rate.
+\item
+  Extra number rate.
+\item
+  Đánh giá thủ công.
+\end{itemize}
+
+\subsection{13.6. Độ dài target ảnh hưởng trực tiếp chất
+lượng}\label{136-ux111ux1ed9-duxe0i-target-ux1ea3nh-hux1b0ux1edfng-trux1ef1c-tiux1ebfp-chux1ea5t-lux1b0ux1ee3ng}
+
+Kết quả thực nghiệm chứng minh 144 token không đủ cho report. Tăng lên
+256 token là hướng cải thiện cần ưu tiên.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{14. HẠN CHẾ}\label{14-hux1ea1n-chux1ebf}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Nhãn sentiment được suy ra từ số sao.
+\item
+  Target report được tạo theo template.
+\item
+  Accuracy sentiment mới đạt 63,60\%.
+\item
+  Macro F1 mới đạt 61,63\%.
+\item
+  Number preservation chỉ đạt 66,62\%.
+\item
+  Tất cả report đánh giá đều ngắn hơn target.
+\item
+  mT5-small chưa được instruction-tune.
+\item
+  Không có training loss và validation loss trong output.
+\item
+  Không có F1 từng lớp và confusion matrix trong output.
+\item
+  Chưa đánh giá thủ công.
+\item
+  Chưa có extra number rate để phát hiện số model tự thêm.
+\item
+  Cách chia ngẫu nhiên có nguy cơ để report và summary cùng KPI nằm ở
+  hai tập khác nhau.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{15. HƯỚNG PHÁT
+TRIỂN}\label{15-hux1b0ux1edbng-phuxe1t-triux1ec3n}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Tăng \texttt{MAX\_INPUT\_LENGTH} lên 320.
+\item
+  Tăng \texttt{MAX\_TARGET\_LENGTH} và \texttt{max\_new\_tokens} lên
+  256.
+\item
+  Train lại target report bốn phần.
+\item
+  Chia dữ liệu theo \texttt{group\_id}.
+\item
+  Lưu \texttt{trainer\_state.json}.
+\item
+  Xuất classification report.
+\item
+  Lưu confusion matrix dưới dạng PNG.
+\item
+  Bổ sung extra number rate.
+\item
+  Bổ sung exact KPI match rate.
+\item
+  Bổ sung structure complete rate.
+\item
+  Gán nhãn thủ công một phần review.
+\item
+  So sánh với mT5-base hoặc Mistral-7B QLoRA.
+\item
+  Tăng đa dạng target report.
+\item
+  Tích hợp FastAPI và dashboard.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{16. KẾT LUẬN}\label{16-kux1ebft-luux1eadn}
+
+Mô hình \texttt{google/mt5-small} đã được full fine-tuning để thực hiện
+ba tác vụ trong một checkpoint. Dataset thực tế có 8,008 mẫu, gồm 6.000
+mẫu sentiment cân bằng và 2,008 mẫu generation.
+
+Kết quả sentiment đạt Accuracy 63.60\%, Macro F1 61.63\% và valid output
+rate 100\%. Tác vụ generation đạt ROUGE-L 86.99\%, ROUGE-Lsum 87.00\% và
+number preservation 66.62\%.
+
+Mô hình hoạt động tốt với summary ngắn, thể hiện qua 24/36 mẫu exact
+match. Tuy nhiên, 44/44 report đều ngắn hơn target, chứng minh giới hạn
+144 token chưa phù hợp với báo cáo dài. Bản hiện tại đủ để chứng minh
+quy trình fine-tuning đa nhiệm, nhưng cần tăng target lên 256 token và
+train lại để tạo báo cáo hoàn chỉnh hơn.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{17. NGUỒN KẾ THỪA, PHẦN TỰ PHÁT TRIỂN VÀ ĐÓNG
+GÓP}\label{17-nguux1ed3n-kux1ebf-thux1eeba-phux1ea7n-tux1ef1-phuxe1t-triux1ec3n-vuxe0-ux111uxf3ng-guxf3p}
+
+\subsection{17.1. Tuyên bố sử dụng mã nguồn, mô hình và công cụ có
+sẵn}\label{171-tuyuxean-bux1ed1-sux1eed-dux1ee5ng-muxe3-nguux1ed3n-muxf4-huxecnh-vuxe0-cuxf4ng-cux1ee5-cuxf3-sux1eb5n}
+
+Đề tài không huấn luyện mô hình từ đầu. Nhóm sử dụng checkpoint tiền
+huấn luyện \texttt{google/mt5-small} từ Hugging Face làm base model, sau
+đó xây dựng dữ liệu và full fine-tuning cho ba tác vụ của đề tài.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Thành phần & Nguồn & Cách sử dụng & Phần nhóm tự phát triển hoặc điều
+chỉnh \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Base model \texttt{google/mt5-small} & Hugging Face / Google & Tải trọng
+số pretrained & Thiết kế ba tác vụ, tiền tố, dữ liệu và fine-tuning đa
+nhiệm \\
+Olist Dataset & Kaggle / Olist & Dữ liệu thương mại điện tử gốc & Làm
+sạch, nối bảng, chống nhân đôi và tạo KPI \\
+Transformers & Hugging Face & Tokenizer, model, Trainer & Cấu hình
+train, generate và lưu checkpoint \\
+Datasets & Hugging Face & Quản lý và token hóa dataset & Chuyển
+DataFrame thành dataset đa nhiệm \\
+Pandas, NumPy & Cộng đồng Python & Xử lý dữ liệu và tính toán & Logic
+tổng hợp đơn hàng, review và KPI \\
+scikit-learn & Cộng đồng Python & Accuracy, F1, classification report,
+confusion matrix & Chuẩn hóa nhãn và đánh giá ba lớp \\
+Evaluate / ROUGE & Hugging Face & Đánh giá độ tương đồng văn bản & Kết
+hợp với metric giữ số liệu \\
+Google Colab & Google & Môi trường GPU & Tổ chức notebook chạy tuần tự
+và lưu Drive \\
+\end{longtable}
+
+\subsection{17.2. Phần nhóm tự xây
+dựng}\label{172-phux1ea7n-nhuxf3m-tux1ef1-xuxe2y-dux1ef1ng}
+
+Các phần không lấy nguyên từ một dự án có sẵn mà được xây dựng hoặc điều
+chỉnh cho đề tài gồm:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Quy trình liên kết sáu bảng dữ liệu Olist.
+\item
+  Tổng hợp order items và review theo \texttt{order\_id} trước khi
+  merge.
+\item
+  Quy tắc tạo ba nhãn sentiment từ review score.
+\item
+  Lấy mẫu cân bằng 2.000 review cho mỗi lớp.
+\item
+  Tính KPI theo tháng, tháng-bang và tháng-danh mục.
+\item
+  Chuyển ba tác vụ về định dạng text-to-text thống nhất.
+\item
+  Thiết kế tiền tố \texttt{phan\_tich\_cam\_xuc:},
+  \texttt{tao\_bao\_cao:} và \texttt{tom\_tat:}.
+\item
+  Xây dựng target report và summary bằng tiếng Việt.
+\item
+  Fine-tuning và lưu checkpoint trên Google Drive.
+\item
+  Đánh giá kết hợp Accuracy, Macro F1, ROUGE và number preservation.
+\item
+  Phân tích sâu output report và summary từ file generation evaluation.
+\item
+  Xuất kết quả kỹ thuật sang TXT, Markdown và HTML dễ đọc.
+\end{enumerate}
+
+\subsection{17.3. Đóng góp của thành viên số
+5}\label{173-ux111uxf3ng-guxf3p-cux1ee7a-thuxe0nh-viuxean-sux1ed1-5}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Hạng mục & Nội dung thực hiện & Sản phẩm bàn giao \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nghiên cứu mô hình & Tìm hiểu mT5 và kiến trúc text-to-text đa ngôn ngữ
+& Phần cơ sở lý thuyết trong báo cáo \\
+Xử lý dữ liệu & Làm sạch review, tạo nhãn, tính KPI & Các cell xử lý
+Olist trong notebook \\
+Thiết kế dữ liệu & Tạo sentiment, report và summary dataset & Bộ dữ liệu
+đa nhiệm \\
+Huấn luyện & Full fine-tuning \texttt{google/mt5-small} & Model và
+checkpoint \\
+Đánh giá & Accuracy, Macro F1, ROUGE, giữ số liệu & JSON, CSV và báo cáo
+kết quả \\
+Phân tích lỗi & Phân tích report bị cắt và summary exact match & Mục
+nhận xét thực nghiệm \\
+Tài liệu & README và phần báo cáo mô hình 5 & TXT, Markdown và LaTeX \\
+\end{longtable}
+
+\subsection{17.4. Bảng đóng góp chung của
+nhóm}\label{174-bux1ea3ng-ux111uxf3ng-guxf3p-chung-cux1ee7a-nhuxf3m}
+
+Nhóm cần thay các ô còn trống trước khi nộp.
+
+\begin{longtable}[]{@{}rlllr@{}}
+\toprule\noalign{}
+STT & Thành viên & Mô hình / công việc chính & Sản phẩm bàn giao & Tỷ lệ
+đóng góp \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \texttt{{[}Điền{]}} & Mô hình 1 & \texttt{{[}Điền{]}} &
+\texttt{{[}Điền{]}\%} \\
+2 & \texttt{{[}Điền{]}} & Mô hình 2 & \texttt{{[}Điền{]}} &
+\texttt{{[}Điền{]}\%} \\
+3 & \texttt{{[}Điền{]}} & Mô hình 3 & \texttt{{[}Điền{]}} &
+\texttt{{[}Điền{]}\%} \\
+4 & \texttt{{[}Điền{]}} & Mô hình 4 & \texttt{{[}Điền{]}} &
+\texttt{{[}Điền{]}\%} \\
+5 & Nguyễn Thành Trung & mT5-small đa nhiệm & Notebook, model, metric và
+phần báo cáo mT5 & \texttt{{[}Nhóm\ thống\ nhất{]}\%} \\
+6 & \texttt{{[}Điền{]}} & Mô hình 6 & \texttt{{[}Điền{]}} &
+\texttt{{[}Điền{]}\%} \\
+\end{longtable}
+
+\begin{quote}
+Tổng tỷ lệ đóng góp phải bằng 100\% và được cả nhóm thống nhất.
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{18. QUY TRÌNH SUY LUẬN, DEMO VÀ MINH
+CHỨNG}\label{18-quy-truxecnh-suy-luux1eadn-demo-vuxe0-minh-chux1ee9ng}
+
+\subsection{18.1. Quy trình
+prediction/inference}\label{181-quy-truxecnh-predictioninference}
+
+\subsubsection{Sentiment}\label{sentiment}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Review tiếng Bồ Đào Nha}
+\NormalTok{→ thêm tiền tố phan\_tich\_cam\_xuc:}
+\NormalTok{→ tokenizer}
+\NormalTok{→ model.generate(max\_new\_tokens=8)}
+\NormalTok{→ decode}
+\NormalTok{→ chuẩn hóa nhãn}
+\NormalTok{→ tích cực / trung tính / tiêu cực}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Report và summary}\label{report-vuxe0-summary}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{CSV Olist}
+\NormalTok{→ Pandas tính KPI}
+\NormalTok{→ chuyển KPI thành input\_text}
+\NormalTok{→ thêm tiền tố tao\_bao\_cao: hoặc tom\_tat:}
+\NormalTok{→ tokenizer}
+\NormalTok{→ model.generate()}
+\NormalTok{→ decode}
+\NormalTok{→ báo cáo hoặc tóm tắt tiếng Việt}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{18.2. Các minh chứng cần có trong thư mục
+output}\label{182-cuxe1c-minh-chux1ee9ng-cux1ea7n-cuxf3-trong-thux1b0-mux1ee5c-output}
+
+Notebook hoàn thiện được bổ sung để xuất các file sau:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+File & Nội dung \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{sentiment\_predictions\_mt5.csv} & Nhãn thật, nhãn dự đoán và
+output gốc \\
+\texttt{sentiment\_classification\_report\_mt5.csv} & Precision, Recall
+và F1 từng lớp \\
+\texttt{confusion\_matrix\_mt5.csv} & Số liệu ma trận nhầm lẫn \\
+\texttt{confusion\_matrix\_mt5.png} & Hình Confusion Matrix \\
+\texttt{trainer\_history\_mt5.csv} & Log loss và learning rate \\
+\texttt{training\_curves\_mt5.png} & Biểu đồ train/eval loss \\
+\texttt{generation\_quality\_extended\_mt5.csv} & Metric mở rộng cho
+từng output \\
+\texttt{generation\_quality\_summary\_mt5.json} & Tổng hợp metric mở
+rộng \\
+\texttt{manual\_evaluation\_20\_samples.csv} & Phiếu chấm thủ công 20
+mẫu \\
+\texttt{demo\_inference\_mt5.txt} & Kết quả demo inference \\
+\end{longtable}
+
+\subsection{18.3. Kịch bản demo đề
+xuất}\label{183-kux1ecbch-bux1ea3n-demo-ux111ux1ec1-xuux1ea5t}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Mở sẵn notebook và Google Drive.
+\item
+  Không chạy lại quá trình train trong buổi trình bày.
+\item
+  Tải model đã lưu.
+\item
+  Chạy một review tích cực.
+\item
+  Chạy một review tiêu cực.
+\item
+  Chọn một dòng KPI và sinh report.
+\item
+  Chọn cùng KPI và sinh summary.
+\item
+  Mở Confusion Matrix và bảng metric.
+\item
+  Chỉ ra một report bị cắt để trình bày hạn chế.
+\item
+  Kết thúc bằng hướng cải thiện từ 144 lên 256 token.
+\end{enumerate}
+
+\subsection{18.4. Dòng kết quả của mô hình 5 cho bảng so sánh sáu mô
+hình}\label{184-duxf2ng-kux1ebft-quux1ea3-cux1ee7a-muxf4-huxecnh-5-cho-bux1ea3ng-so-suxe1nh-suxe1u-muxf4-huxecnh}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Tiêu chí & Mô hình 5 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Model & \texttt{google/mt5-small} \\
+Kiến trúc & Encoder-decoder đa ngôn ngữ \\
+Phương pháp train & Full fine-tuning \\
+Số tác vụ & 3 \\
+Tổng mẫu & 8.008 \\
+Accuracy & 63,60\% \\
+Macro F1 & 61,63\% \\
+Valid output & 100\% \\
+ROUGE-1 & 88,04\% \\
+ROUGE-2 & 86,23\% \\
+ROUGE-L & 86,99\% \\
+Number preservation & 66,62\% \\
+Điểm mạnh & Một checkpoint cho cả phân loại và sinh văn bản \\
+Hạn chế & Report dài bị cắt do giới hạn 144 token \\
+\end{longtable}
+
+\subsection{18.5. Danh sách hồ sơ bàn
+giao}\label{185-danh-suxe1ch-hux1ed3-sux1a1-buxe0n-giao}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Hạng mục & Trạng thái \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Notebook Colab & Đã có \\
+README hướng dẫn chạy & Đã có \\
+Báo cáo Markdown & Đã có \\
+Báo cáo LaTeX & Được tạo từ bản hoàn thiện \\
+Báo cáo PDF & Được biên dịch từ LaTeX \\
+Model và checkpoint & Cần kiểm tra quyền truy cập Drive \\
+Metric JSON/CSV & Đã có \\
+Confusion Matrix & Chạy notebook bổ sung để xuất \\
+Loss curve & Chạy notebook bổ sung để xuất \\
+Đánh giá thủ công & Cần tự chấm \\
+Bảng so sánh 6 mô hình & Cần số liệu của 5 thành viên còn lại \\
+Slides & Nhóm cần hoàn thiện \\
+Link GitHub/Colab công khai & Nhóm cần thiết lập \\
+Bảng đóng góp 6 thành viên & Nhóm cần thống nhất \\
+Xác nhận nhóm 6 người & Cần xác nhận với giảng viên \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{19. FILE ĐẦU RA}\label{19-file-ux111ux1ea7u-ra}
+
+\subsection{17.1. File được dùng để điền báo
+cáo}\label{171-file-ux111ux1b0ux1ee3c-duxf9ng-ux111ux1ec3-ux111iux1ec1n-buxe1o-cuxe1o}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{project\_metadata\_mt5.json}
+\item
+  \texttt{generation\_evaluation\_mt5.csv}
+\item
+  \texttt{generation\_evaluation\_mt5.xlsx}
+\end{itemize}
+
+\subsection{17.2. Model}\label{172-model}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{MyDrive/GenAI\_Olist\_mT5/model/mt5\_small\_multitask/}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{17.3. Checkpoint}\label{173-checkpoint}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{MyDrive/GenAI\_Olist\_mT5/checkpoints/mt5\_small/}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{17.4. Output}\label{174-output}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{MyDrive/GenAI\_Olist\_mT5/outputs/}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{20. TÀI LIỆU THAM
+KHẢO}\label{20-tuxe0i-liux1ec7u-tham-khux1ea3o}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Linting Xue và cộng sự, \textbf{mT5: A Massively Multilingual
+  Pre-trained Text-to-Text Transformer}, 2020.\\
+  \url{https://arxiv.org/abs/2010.11934}
+\item
+  Google, \textbf{google/mt5-small Model Card}.\\
+  \url{https://huggingface.co/google/mt5-small}
+\item
+  Olist, \textbf{Brazilian E-Commerce Public Dataset by Olist}.\\
+  \url{https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce}
+\item
+  Hugging Face, \textbf{Trainer and Seq2SeqTrainer Documentation}.\\
+  \url{https://huggingface.co/docs/transformers/main_classes/trainer}
+\item
+  Colin Raffel và cộng sự, \textbf{Exploring the Limits of Transfer
+  Learning with a Unified Text-to-Text Transformer}.\\
+  \url{https://arxiv.org/abs/1910.10683}
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{PHỤ LỤC A --- CẤU HÌNH THỰC
+TẾ}\label{phux1ee5-lux1ee5c-a--cux1ea5u-huxecnh-thux1ef1c-tux1ebf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{QUICK\_MODE }\OperatorTok{=} \VariableTok{False}
+
+\NormalTok{MODEL\_NAME }\OperatorTok{=} \StringTok{"google/mt5{-}small"}
+
+\NormalTok{NUM\_EPOCHS }\OperatorTok{=} \DecValTok{2}
+\NormalTok{MAX\_INPUT\_LENGTH }\OperatorTok{=} \DecValTok{256}
+\NormalTok{MAX\_TARGET\_LENGTH }\OperatorTok{=} \DecValTok{144}
+
+\NormalTok{TRAIN\_BATCH\_SIZE }\OperatorTok{=} \DecValTok{4}
+\NormalTok{GRADIENT\_ACCUMULATION\_STEPS }\OperatorTok{=} \DecValTok{2}
+\NormalTok{LEARNING\_RATE }\OperatorTok{=} \FloatTok{3e{-}4}
+
+\NormalTok{EVAL\_SENTIMENT\_SAMPLES }\OperatorTok{=} \DecValTok{500}
+\NormalTok{EVAL\_GENERATION\_SAMPLES }\OperatorTok{=} \DecValTok{80}
+
+\NormalTok{SEED }\OperatorTok{=} \DecValTok{42}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{PHỤ LỤC B --- CẤU HÌNH CẢI TIẾN ĐỀ
+XUẤT}\label{phux1ee5-lux1ee5c-b--cux1ea5u-huxecnh-cux1ea3i-tiux1ebfn-ux111ux1ec1-xuux1ea5t}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{MAX\_INPUT\_LENGTH }\OperatorTok{=} \DecValTok{320}
+\NormalTok{MAX\_TARGET\_LENGTH }\OperatorTok{=} \DecValTok{256}
+\NormalTok{max\_new\_tokens }\OperatorTok{=} \DecValTok{256}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{PHỤ LỤC C --- CHECKLIST}\label{phux1ee5-lux1ee5c-c--checklist}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Train với \texttt{QUICK\_MODE\ =\ False}.
+\item[$\boxtimes$]
+  Có 2.000 review mỗi lớp.
+\item[$\boxtimes$]
+  Train 2 epoch.
+\item[$\boxtimes$]
+  Có Accuracy.
+\item[$\boxtimes$]
+  Có Macro F1.
+\item[$\boxtimes$]
+  Có ROUGE.
+\item[$\boxtimes$]
+  Có number preservation rate.
+\item[$\boxtimes$]
+  Có 80 mẫu generation.
+\item[$\square$]
+  Có training loss theo epoch.
+\item[$\square$]
+  Có validation loss theo epoch.
+\item[$\square$]
+  Có F1 từng lớp.
+\item[$\square$]
+  Có confusion matrix được lưu.
+\item[$\square$]
+  Có đánh giá thủ công.
+\item[$\square$]
+  Train lại với 256 target token.
+\end{itemize}
+
+\end{document}
